@@ -78,3 +78,13 @@ and on what measurement, and the history-size policy.
 which grants the right to distribute the work "either in source code form or **as a compiled
 binary** … for any purpose". These builds are compiled binaries of that source, so
 redistributing them here is clean. See `LICENSE`.
+
+The Unlicense covers the game. Each `.wasm` here also contains the runtime it was recompiled
+onto: SWFModernRuntime, **MIT**, including code ported from
+[Ruffle](https://github.com/ruffle-rs/ruffle) (used under MIT), and third-party pieces under
+their own licences (zlib, libtess2, o1heap, stb, QuickJS libregexp, LZMA SDK, and others).
+Their terms and licence texts are in SWFRecomp-CC on `master`:
+[`LICENSE`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/LICENSE),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/THIRD_PARTY_NOTICES.md)
+and
+[`SWFModernRuntime/third_party/ruffle/`](https://github.com/PeerInfinity/SWFRecomp-CC/tree/master/SWFModernRuntime/third_party/ruffle).
