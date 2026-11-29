@@ -257,3 +257,19 @@ on every row, and p4g ↔ p4h are identical on the 12-tape seeded sample outside
 | build | wasm |
 |---|---|
 | p4h | 36,526,515 B (p4g 36,540,450 B) |
+
+## The p4h default of 2026-11-29 (p4g becomes a control)
+
+⛓ **`seedling_bot_ap_p4h` is the DEFAULT; `seedling_bot_ap_p4g` is a `control`** (Archipelago-CC landing train P2, the
+p4g → p4h default move; the maintainer approved moving the pointer and making p4h the default). Manifest roles only:
+no build is rebuilt and every payload md5 is unchanged.
+
+- **`seedling_bot_ap_p4h`, the new DEFAULT:** the 2026-11-22 candidate, unchanged (PeerInfinity/Seedling `p4h-as3` @
+  `169247c4c4` on SWFRecomp-CC `746c39489`). What the app and the instruments load: `WASM_PAGE` and every
+  `SEEDLING_PAGE` default name it.
+- **`seedling_bot_ap_p4g`: a CONTROL, not retired** (a default move is not a retirement). Its capabilities are a
+  strict subset of p4h's (it declares none of the six p4h words), so it is the negative arm for them: the in-app smoke
+  row A/Bs the default against it, and Archipelago-CC's JS runtime still models p4g (its core pins p4g's
+  capabilities), so the JS-vs-wasm tape probe drives p4g like-for-like. The fixtures and witnesses recorded on p4g
+  keep naming it.
+- **`seedling_bot_ap_p4d`** stays the `control` for `hold` / `tag`; **`seedling_original`** stays the demo.
