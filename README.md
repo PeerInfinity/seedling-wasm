@@ -1,19 +1,42 @@
 # seedling-wasm
 
-[Seedling](https://github.com/ConnorUllmann/Seedling) recompiled to WebAssembly with
-[SWFRecomp](https://github.com/PeerInfinity/SWFRecomp-CC). Each BUILD directory is a
-self-contained game page — load `<build>/game.html` and nothing else is needed.
-[Archipelago-CC](https://github.com/PeerInfinity/Archipelago-CC) consumes this repository
-as a git submodule at `frontend/modules/flashPanel/wasm/`.
+**Seedling** is a 2D action-adventure Flash game by Connor Ullmann (design, art and
+programming), with music and sound effects by Rekcahdam. Its source is public domain under
+the Unlicense: [ConnorUllmann/Seedling](https://github.com/ConnorUllmann/Seedling). This
+repository holds Seedling **recompiled to WebAssembly**, so it runs in a modern browser
+without Flash Player. Each build is a folder holding a game page, `<build>/game.html`, and
+everything that page needs.
 
 ## Play
 
 ▶ **[PLAY SEEDLING — the original game](https://peerinfinity.github.io/seedling-wasm/seedling_original/game.html)**
 
-That build is the game as published, recompiled from the pre-fork ActionScript: no bridge,
-no bot, no Archipelago. Open it, press ▶ Start, and play with the arrow keys. The others
-carry the fork's bot and Archipelago code and are here to be driven, not played — they are
-listed because a build nobody can open is a build nobody can check.
+`seedling_original` is the game as published, unmodified. Open it, click ▶ Start, and
+play with the arrow keys. You need a browser with WebGPU (current Chrome or Edge, for
+example).
+
+The other builds, `seedling_bot_ap_*`, are modified copies made for an
+[Archipelago](https://archipelago.gg/) randomizer: they add a scripted player ("bot") and
+test hooks. They are not meant for playing.
+
+## How this fits with the other repositories
+
+- **[SWFRecomp-CC](https://github.com/PeerInfinity/SWFRecomp-CC)** made these builds. It is
+  a recompiler: it turns a Flash `.swf` file into C code, which is then compiled to
+  WebAssembly together with its runtime library, SWFModernRuntime. The table below links
+  the SWFRecomp-CC commit behind each build.
+- **[Archipelago-CC](https://github.com/PeerInfinity/Archipelago-CC)** uses this
+  repository as a git submodule, at `frontend/modules/flashPanel/wasm/`. It loads the
+  `default` bot build and checks this repository's contents with its own scripts.
+- The ActionScript source of each build is in the
+  [PeerInfinity/Seedling](https://github.com/PeerInfinity/Seedling) fork, at the commit the
+  table names.
+
+## The builds
+
+The table is generated from `builds.json` by Archipelago-CC's
+`scripts/procgen/seedling-wasm-readme.mjs`; do not edit it by hand. The shorthand in it
+is explained under [For maintainers](#for-maintainers).
 
 <!-- GENERATED:seedling-wasm-builds BEGIN — by scripts/procgen/seedling-wasm-readme.mjs; do not edit; regenerate -->
 
@@ -31,16 +54,53 @@ listed because a build nobody can open is a build nobody can check.
 
 <!-- GENERATED:seedling-wasm-builds END -->
 
-⚠ **Every page here needs WebGPU and a real user gesture.** The ▶ Start button inside the
-frame has to be clicked by a person (or by a browser automation tool, whose click is a real
-input event) — the renderer and the audio context consume the activation, and a host page
-deliberately refuses to press it. There is no `SharedArrayBuffer` and no pthread use
-(measured: 0 occurrences in the glue), so a host does **not** need COOP/COEP headers — plain
-GitHub Pages serves these. Headless, they come up on `--enable-unsafe-webgpu
---ignore-gpu-blocklist --enable-unsafe-swiftshader --use-angle=swiftshader`, at
-software-rendering speed.
+### Requirements for hosting a page
 
-## How Archipelago-CC uses them
+Every page here needs **WebGPU** and a **real user gesture**: a person (or a browser
+automation tool, whose click is a real input event) has to click ▶ Start inside the frame,
+because the renderer and the audio need that click. The pages use no `SharedArrayBuffer`
+and no threads, so a host needs no COOP/COEP headers; plain GitHub Pages serves them.
+Headless Chromium runs them with `--enable-unsafe-webgpu --ignore-gpu-blocklist
+--enable-unsafe-swiftshader --use-angle=swiftshader`, at software-rendering speed.
+
+## Licence
+
+**The game: the Unlicense** (public domain). See `LICENSE`. Upstream
+[ConnorUllmann/Seedling](https://github.com/ConnorUllmann/Seedling) and the
+[PeerInfinity/Seedling](https://github.com/PeerInfinity/Seedling) fork are both Unlicense,
+which grants the right to distribute the work "either in source code form or **as a compiled
+binary** … for any purpose". These builds are compiled binaries of that source, so
+redistributing them here is clean.
+
+**The runtime inside each `.wasm`: MIT, plus third-party pieces.** The Unlicense covers the
+game. Each `.wasm` also contains the runtime it was recompiled onto: SWFModernRuntime,
+**MIT**, including code ported from [Ruffle](https://github.com/ruffle-rs/ruffle) (used under
+MIT), and third-party pieces under their own licences (zlib, libtess2, o1heap, stb, QuickJS
+libregexp, LZMA SDK, and others).
+Their terms and licence texts are in SWFRecomp-CC on `master`:
+[`LICENSE`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/LICENSE),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/THIRD_PARTY_NOTICES.md)
+and
+[`SWFModernRuntime/third_party/ruffle/`](https://github.com/PeerInfinity/SWFRecomp-CC/tree/master/SWFModernRuntime/third_party/ruffle).
+
+## For maintainers
+
+**Shorthand used in the table, `builds.json` and `docs/`:**
+- **p4d, p4g, p4h** are versions of the Archipelago bot build, in the order they were made
+  (later letter = newer). Each version adds features to the bot's ActionScript or moves to
+  a newer runtime; `builds.json` `builtFrom` records exactly what.
+- **Roles:** `demo` is for people to play; `default` is the build Archipelago-CC loads;
+  `candidate` would be the next default; `control` is an older build kept beside the
+  default so tests can show what the default's new features change. The legend under the
+  table gives the precise rule for each.
+- **L57, L112** and other **L-numbers** are Seedling level (room) numbers.
+- **tape v13** is version 13 of the recorded-input format ("tape") that the bot replays.
+- Words such as `sosave`, `secondaries` or `bossdraws` are **capabilities**: features a build
+  declares in `builds.json` so the host can tell what it supports.
+- In `builds.json` and `docs/`, **⛓** marks a measured fact or a consequence, and **⚖** marks
+  a ruling by the maintainer.
+
+### How Archipelago-CC uses them
 
 That repository loads the `default` build above over a `__swfBridge` host surface from a
 same-origin iframe — as [a committed tape replaying beside the JS
@@ -53,7 +113,7 @@ panel](https://peerinfinity.github.io/Archipelago-CC/index.html?mode=flash&game=
 catalogue](https://peerinfinity.github.io/Archipelago-CC/modules/procgenDocs/demos.html) links
 more of them; those run the JS engine instead, so they cost no 33 MB download.
 
-## Adding a build
+### Adding a build
 
 1. Copy in the four files `builds.json` lists — `game.html`, `swf_bridge_avm2.js`, and the
    `.js` / `.wasm` that `game.html` itself names. ⛔ Not `test.swf`, `test_info.json`,
@@ -68,23 +128,3 @@ more of them; those run the JS engine instead, so they cost no 33 MB download.
 **[`docs/pin-policy.md`](docs/pin-policy.md)** is the law — which builds may live here, the
 four ways it is enforced, the four spellings a reference can take, and how to retire a build.
 **[`docs/history.md`](docs/history.md)** is why this is a repository at all, what was retired
-and on what measurement, and the history-size policy.
-
-## Licence
-
-**The Unlicense** — public domain. Upstream
-[ConnorUllmann/Seedling](https://github.com/ConnorUllmann/Seedling) and the
-[PeerInfinity/Seedling](https://github.com/PeerInfinity/Seedling) fork are both Unlicense,
-which grants the right to distribute the work "either in source code form or **as a compiled
-binary** … for any purpose". These builds are compiled binaries of that source, so
-redistributing them here is clean. See `LICENSE`.
-
-The Unlicense covers the game. Each `.wasm` here also contains the runtime it was recompiled
-onto: SWFModernRuntime, **MIT**, including code ported from
-[Ruffle](https://github.com/ruffle-rs/ruffle) (used under MIT), and third-party pieces under
-their own licences (zlib, libtess2, o1heap, stb, QuickJS libregexp, LZMA SDK, and others).
-Their terms and licence texts are in SWFRecomp-CC on `master`:
-[`LICENSE`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/LICENSE),
-[`THIRD_PARTY_NOTICES.md`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/THIRD_PARTY_NOTICES.md)
-and
-[`SWFModernRuntime/third_party/ruffle/`](https://github.com/PeerInfinity/SWFRecomp-CC/tree/master/SWFModernRuntime/third_party/ruffle).
