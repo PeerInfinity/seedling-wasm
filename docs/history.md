@@ -240,7 +240,7 @@ Sizes:
 ## The p4h candidate of 2026-11-22 (beside the default p4g)
 
 ⛓ **`seedling_bot_ap_p4h`, a `candidate`, pinned beside the default `seedling_bot_ap_p4g`** (built by Archipelago-CC
-slice `rules-p4h-rc1`, ⚖ Robert 2026-11-22: *"I approve the rebuild, but I also want to include the other changes that
+slice `rules-p4h-rc1`, ⚖ the maintainer 2026-11-22: *"I approve the rebuild, but I also want to include the other changes that
 were waiting for the next wasm build."*; pinned on `main` by slice `seedling-p4h-beside`). The default is untouched.
 AS3: PeerInfinity/Seedling `p4h-as3` @ `169247c4c4` (p4g's `ccdf189776` plus the deterministic L57/L112 boss draws,
 `Pickups/APChest` for an `<apitem kind="chest">`, tape_version 13 `secondaries`, `botActivators`, the checkpoint
