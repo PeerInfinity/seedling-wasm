@@ -40,6 +40,12 @@
 # there reds rather than being mistaken for one.
 !/docs/
 
+# ⛓ LICENCE TEXTS, NOT A BUILD (slice W1b, 2026-12-02): the third-party licence
+# texts for what the builds contain. Archipelago-CC's check-seedling-wasm-pins.mjs
+# declares the folder by exact file list (all-or-none, 14 files), so it is never
+# read as a build and a file not on that list reds.
+!/licenses/
+
 # ── the pinned builds ───────────────────────────────────────────────────
 !/seedling_bot_ap_p4d/
 # ⛓ THE DEFAULT since the wasm rebuild R2 (2026-10-19): p4f's AS3 plus the R4

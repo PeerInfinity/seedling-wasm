@@ -76,12 +76,11 @@ redistributing them here is clean.
 game. Each `.wasm` also contains the runtime it was recompiled onto: SWFModernRuntime,
 **MIT**, including code ported from [Ruffle](https://github.com/ruffle-rs/ruffle) (used under
 MIT), and third-party pieces under their own licences (zlib, libtess2, o1heap, stb, QuickJS
-libregexp, LZMA SDK, and others).
-Their terms and licence texts are in SWFRecomp-CC on `master`:
-[`LICENSE`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/LICENSE),
-[`THIRD_PARTY_NOTICES.md`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/THIRD_PARTY_NOTICES.md)
-and
-[`SWFModernRuntime/third_party/ruffle/`](https://github.com/PeerInfinity/SWFRecomp-CC/tree/master/SWFModernRuntime/third_party/ruffle).
+libregexp, LZMA SDK, Emscripten, Dawn's emdawnwebgpu, and others).
+Their licence texts are in [`licenses/`](licenses/), one file per piece, named after the
+piece and its licence. The full notices, with what each piece is used for, are in
+SWFRecomp-CC's
+[`THIRD_PARTY_NOTICES.md`](https://github.com/PeerInfinity/SWFRecomp-CC/blob/master/THIRD_PARTY_NOTICES.md).
 
 ## For maintainers
 
